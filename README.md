@@ -1,39 +1,65 @@
-# Generador de códigos QR para enlaces
+# qr-gemini-generator
 
-Herramienta local y de código abierto en Python que genera un PNG por cada enlace válido de `links.json`. No necesita base de datos, servidor, backend ni servicios externos: codifica directamente las URL en los QR, sin añadir íconos encima.
+Herramienta ligera y de código abierto en Python para generar códigos QR a partir de una lista de enlaces definida en un archivo `links.json`, diseñada para ejecución local, simplicidad y fácil auditoría.
+
+## Características
+
+- **Simple y liviano:** Funciona en local sin bases de datos, servidores complejos ni dependencias pesadas.
+- **Basado en archivos:** Lee enlaces desde `links.json` y exporta imágenes QR en una carpeta de salida.
+- **Nombres deterministas:** Evita colisiones entre nombres duplicados sin depender del orden en el archivo de entrada.
+- **Salida clara:** Informa resumen de ejecución, archivos generados y errores por elemento.
+- **Licencia abierta:** Distribuido bajo licencia MIT (ver archivo `LICENSE`).
 
 ## Requisitos
 
-- Python 3.9 o posterior
-- `pip`
+- Python 3.9 o superior.
+- Dependencias definidas en `requirements.txt` (`qrcode` y `Pillow`).
 
-## Instalación y uso
-
-Crea y activa un entorno virtual desde la raíz del repositorio:
+## Instalación y entorno virtual
 
 ```bash
+git clone https://github.com/Cris-Diaz-EP/qr-gemini-generator.git
+cd qr-gemini-generator
+
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # Linux / macOS
 ```
 
-En Windows PowerShell, activa el entorno así:
+En Windows PowerShell, activa el entorno con:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-Instala la dependencia y ejecuta el generador:
+Instala las dependencias:
 
 ```bash
 python -m pip install -r requirements.txt
+```
+
+## Uso
+
+Edita `links.json` con tus enlaces y ejecuta:
+
+```bash
 python generate_qrs.py
 ```
 
-El script lee `links.json` desde la raíz y guarda las imágenes en `qrs/`. Solo acepta URL `http` y `https`. Los nombres de archivo son seguros y, si se repiten, se agrega un sufijo determinista basado en el nombre y la URL. Al finalizar, muestra los archivos generados y los errores encontrados por elemento.
+Los códigos QR se guardan como archivos PNG en `qrs/`. Solo se aceptan URL HTTP(S); el programa informa los archivos generados y los errores por elemento.
 
-## Configuración
+## Pruebas
 
-Edita `links.json` y agrega o quita elementos de la lista `links`:
+Ejecuta las pruebas unitarias desde la raíz del repositorio, con el entorno virtual activado:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Las pruebas cubren nombres de archivo, colisiones deterministas al reordenar enlaces, URL inválidas y JSON mal formado.
+
+## Configuración de ejemplo
+
+`links.json` usa esta estructura:
 
 ```json
 {
@@ -49,8 +75,6 @@ Edita `links.json` y agrega o quita elementos de la lista `links`:
   ]
 }
 ```
-
-Cada elemento requiere `url`; `name` es opcional. Los elementos con formato incorrecto o URL inválida se informan en el resumen y se omiten.
 
 ## Licencia
 
