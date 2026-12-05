@@ -1,12 +1,12 @@
 {
   "links": [
     {
-      "name": "Mi sitio",
+      "name": "Sitio de ejemplo",
       "url": "https://example.com"
     },
     {
-      "name": "Mi perfil",
-      "url": "https://github.com"
+      "name": "Documentación de ejemplo",
+      "url": "https://example.org/docs"
     }
   ]
 }
