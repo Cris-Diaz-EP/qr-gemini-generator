@@ -76,6 +76,19 @@ Las pruebas cubren nombres de archivo, colisiones deterministas al reordenar enl
 }
 ```
 
-## Licencia
+## Autoria y contacto
 
-Este proyecto se distribuye bajo la licencia [MIT](./LICENSE).
+qr-gemini-generator es una obra original creada y desarrollada por:
+
+**Cristian Felipe Gonzalez Diaz**
+*(Identificado como **Cris-Diaz-EP** en entornos tecnicos y de desarrollo)*
+
+- **GitHub:** [@Cris-Diaz-EP](https://github.com/Cris-Diaz-EP)
+- **LinkedIn:** [Cristian Felipe Gonzalez Diaz](https://www.linkedin.com/in/cristian-gonzalez-diaz-azimut/)
+- **Contacto directo:** [azimut.protocol@proton.me](mailto:azimut.protocol@proton.me)
+
+### Derechos de autor y propiedad intelectual
+
+Copyright (c) 2026 Cristian Felipe Gonzalez Diaz. **Todos los derechos reservados.**
+
+La autoria intelectual, el codigo fuente y el diseno de `qr-gemini-generator` pertenecen exclusivamente a Cristian Felipe Gonzalez Diaz. Este repositorio es publico unicamente con fines de demostracion tecnica y portafolio profesional; **no es software de codigo abierto** y queda prohibida su copia, plagio, atribucion de autoria ajena, modificacion, redistribucion o uso comercial sin autorizacion expresa y por escrito del autor. Consulta el archivo [LICENSE](LICENSE).
