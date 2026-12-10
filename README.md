@@ -1,80 +1,47 @@
 # qr-gemini-generator
 
-Herramienta ligera y de código abierto en Python para generar códigos QR a partir de una lista de enlaces definida en un archivo `links.json`, diseñada para ejecución local, simplicidad y fácil auditoría.
+Generador local y determinista de codigos QR a partir de entradas configuradas en `links.json`, con validacion segura de entradas, nombres de archivo estables y supervision humana (`HITL`).
 
-## Características
-
-- **Simple y liviano:** Funciona en local sin bases de datos, servidores complejos ni dependencias pesadas.
-- **Basado en archivos:** Lee enlaces desde `links.json` y exporta imágenes QR en una carpeta de salida.
-- **Nombres deterministas:** Evita colisiones entre nombres duplicados sin depender del orden en el archivo de entrada.
-- **Salida clara:** Informa resumen de ejecución, archivos generados y errores por elemento.
-- **Licencia abierta:** Distribuido bajo licencia MIT (ver archivo `LICENSE`).
+> **Documentacion del repositorio (en orden):**
+> 1. [Guia explicativa](./docs/GUIA_EXPLICATIVA.md)
+> 2. [Errores y mejoras](./docs/ERRORES_Y_MEJORAS.md)
+> 3. [Pruebas y mediciones](./docs/PRUEBAS_Y_MEDICIONES.md)
 
 ## Requisitos
+- Python 3.10 o superior.
+- Dependencias declaradas en `requirements.txt` (`pip install -r requirements.txt`).
+- Git (opcional, para clonar y actualizar el repositorio).
 
-- Python 3.9 o superior.
-- Dependencias definidas en `requirements.txt` (`qrcode` y `Pillow`).
+## Instalacion y ejecucion local
 
-## Instalación y entorno virtual
+1. Clonar el repositorio:
+   git clone https://github.com/Cris-Diaz-EP/qr-gemini-generator.git
+   cd qr-gemini-generator
 
-```bash
-git clone https://github.com/Cris-Diaz-EP/qr-gemini-generator.git
-cd qr-gemini-generator
+2. Instalar dependencias y ejecutar el generador:
+   pip install -r requirements.txt
+   python generate_qrs.py
 
-python -m venv .venv
-source .venv/bin/activate        # Linux / macOS
-```
+## Flujo de generacion y validacion
+- Lee la configuracion desde `links.json` y aplica reglas de saneamiento y validacion antes de generar cada codigo QR.
+- Normaliza nombres de archivo de forma segura (con *fallback* cuando el nombre queda vacio) y evita colisiones dependientes del orden ante duplicados.
+- Informa y omite URLs invalidas o entradas con JSON mal formado con mensajes claros, manteniendo la decision final y verificacion de enlaces bajo supervision humana (`HITL`).
 
-En Windows PowerShell, activa el entorno con:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-Instala las dependencias:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-## Uso
-
-Edita `links.json` con tus enlaces y ejecuta:
-
-```bash
-python generate_qrs.py
-```
-
-Los códigos QR se guardan como archivos PNG en `qrs/`. Solo se aceptan URL HTTP(S); el programa informa los archivos generados y los errores por elemento.
+## Estructura del proyecto
+- README.md: portada ejecutiva y enlace ordenado a la documentacion en `docs/`.
+- docs/GUIA_EXPLICATIVA.md: guia explicativa de uso, reglas de entrada y flujo `HITL`.
+- docs/ERRORES_Y_MEJORAS.md: registro de incidencias, diagnostico y mejoras aplicadas.
+- docs/PRUEBAS_Y_MEDICIONES.md: ejecucion de pruebas unitarias y mediciones verificadas.
+- generate_qrs.py: script principal de generacion de codigos QR.
+- links.json: archivo de entrada con enlaces/elementos a procesar.
+- requirements.txt: dependencias de Python del proyecto.
+- tests/test_generate_qrs.py: suite de 4 pruebas unitarias (`unittest`).
 
 ## Pruebas
-
-Ejecuta las pruebas unitarias desde la raíz del repositorio, con el entorno virtual activado:
-
-```bash
 python -m unittest discover -s tests -v
-```
 
-Las pruebas cubren nombres de archivo, colisiones deterministas al reordenar enlaces, URL inválidas y JSON mal formado.
-
-## Configuración de ejemplo
-
-`links.json` usa esta estructura:
-
-```json
-{
-  "links": [
-    {
-      "name": "Sitio de ejemplo",
-      "url": "https://example.com"
-    },
-    {
-      "name": "Documentación de ejemplo",
-      "url": "https://example.org/docs"
-    }
-  ]
-}
-```
+## Alcance y seguridad
+Pensado para ejecucion local y preparacion de activos. Verifica siempre los destinos finales de cada enlace y los archivos generados antes de distribuirlos o publicarlos (`HITL`).
 
 ## Autoria y contacto
 
@@ -91,4 +58,4 @@ qr-gemini-generator es una obra original creada y desarrollada por:
 
 Copyright (c) 2026 Cristian Felipe Gonzalez Diaz. **Todos los derechos reservados.**
 
-La autoria intelectual, el codigo fuente y el diseno de `qr-gemini-generator` pertenecen exclusivamente a Cristian Felipe Gonzalez Diaz. Este repositorio es publico unicamente con fines de demostracion tecnica y portafolio profesional; **no es software de codigo abierto** y queda prohibida su copia, plagio, atribucion de autoria ajena, modificacion, redistribucion o uso comercial sin autorizacion expresa y por escrito del autor. Consulta el archivo [LICENSE](LICENSE).
+La autoria intelectual, el codigo fuente y el diseno de `qr-gemini-generator` pertenecen exclusivamente a Cristian Felipe Gonzalez Diaz. Este repositorio es publico unicamente con fines de demostracion tecnica y portafolio profesional; **no es software de codigo abierto** y queda prohibida su copia, plagio, atribucion de autoria ajena, modificacion, redistribucion o uso comercial sin autorizacion expresa y por escrito del autor. Consulta el archivo [`LICENSE`](LICENSE).
