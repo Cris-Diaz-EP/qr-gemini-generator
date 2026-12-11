@@ -27,8 +27,8 @@ class GeneratorTests(unittest.TestCase):
 
     def test_duplicate_names_have_order_independent_filenames(self):
         links = [
-            {"name": "Mi sitio", "url": "https://example.com/uno"},
-            {"name": "Mi sitio", "url": "https://example.com/dos"},
+            {"name": "My site", "url": "https://example.com/uno"},
+            {"name": "My site", "url": "https://example.com/dos"},
         ]
         with tempfile.TemporaryDirectory() as first_dir, tempfile.TemporaryDirectory() as second_dir:
             first_root = Path(first_dir)
@@ -47,14 +47,14 @@ class GeneratorTests(unittest.TestCase):
             output = self.run_generator(
                 Path(temp_dir),
                 [
-                    {"name": "Sin esquema", "url": "example.com"},
-                    {"name": "Vacío", "url": ""},
+                    {"name": "No scheme", "url": "example.com"},
+                    {"name": "Empty", "url": ""},
                 ],
             )
             generated = list((Path(temp_dir) / "qrs").glob("*.png"))
 
-        self.assertIn("Errores (2)", output)
-        self.assertIn("URL HTTP(S) inválida o vacía", output)
+        self.assertIn("Errors (2)", output)
+        self.assertIn("invalid or empty HTTP(S) URL", output)
         self.assertEqual(generated, [])
 
     def test_malformed_json_exits_with_clear_message(self):
@@ -62,7 +62,7 @@ class GeneratorTests(unittest.TestCase):
             root = Path(temp_dir)
             (root / "links.json").write_text('{"links": [}', encoding="utf-8")
             with patch.object(generate_qrs, "ROOT", root):
-                with self.assertRaisesRegex(SystemExit, "JSON inválido"):
+                with self.assertRaisesRegex(SystemExit, "Invalid JSON"):
                     generate_qrs.main()
 
 

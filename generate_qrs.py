@@ -26,25 +26,25 @@ def main() -> None:
     try:
         data = json.loads(config_file.read_text(encoding="utf-8"))
     except FileNotFoundError as exc:
-        raise SystemExit(f"No se encontró el archivo de configuración: {config_file}") from exc
+        raise SystemExit(f"Configuration file not found: {config_file}") from exc
     except json.JSONDecodeError as exc:
-        raise SystemExit(f"JSON inválido en {config_file}: {exc}") from exc
+        raise SystemExit(f"Invalid JSON in {config_file}: {exc}") from exc
 
     links = data.get("links") if isinstance(data, dict) else None
     if not isinstance(links, list):
-        raise SystemExit('El archivo links.json debe contener una lista "links".')
+        raise SystemExit('links.json must contain a "links" list.')
 
     valid_links = []
     errors = []
     for index, item in enumerate(links, start=1):
         if not isinstance(item, dict):
-            errors.append((index, "se esperaba un objeto con nombre y URL"))
+            errors.append((index, "expected an object with name and URL"))
             continue
 
         url = item.get("url", "")
         name = item.get("name", "enlace")
         if not isinstance(url, str) or not isinstance(name, str):
-            errors.append((index, "nombre y URL deben ser texto"))
+            errors.append((index, "name and URL must be strings"))
             continue
 
         url = url.strip()
@@ -54,7 +54,7 @@ def main() -> None:
         except ValueError:
             valid_url = False
         if not valid_url:
-            errors.append((index, "URL HTTP(S) inválida o vacía"))
+            errors.append((index, "invalid or empty HTTP(S) URL"))
             continue
 
         base = safe_filename(name)
@@ -80,27 +80,27 @@ def main() -> None:
         output_path = out_dir / filename
         relative_path = output_path.relative_to(ROOT).as_posix()
         if filename in generated_paths:
-            errors.append((item["index"], f"entrada duplicada; ya se generó {relative_path}"))
+            errors.append((item["index"], f"duplicate entry; was already generated {relative_path}"))
             continue
 
         qrcode.make(item["url"]).save(output_path)
         generated_paths[filename] = item["index"]
         generated.append(relative_path)
 
-    print("Resumen:")
-    print(f"- Archivos generados ({len(generated)}):")
+    print("Summary:")
+    print(f"- Generated files ({len(generated)}):")
     if generated:
         for path in generated:
             print(f"  - {path}")
     else:
-        print("  - Ninguno")
+        print("  - None")
 
-    print(f"- Errores ({len(errors)}):")
+    print(f"- Errors ({len(errors)}):")
     if errors:
         for index, message in errors:
-            print(f"  - Elemento {index}: {message}")
+            print(f"  - Item {index}: {message}")
     else:
-        print("  - Ninguno")
+        print("  - None")
 
 
 if __name__ == "__main__":
