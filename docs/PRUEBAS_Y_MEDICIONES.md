@@ -1,27 +1,16 @@
-[<- Volver a la portada](../README.md) | [Anterior: Errores y mejoras](./ERRORES_Y_MEJORAS.md)
+[<- Back to Home](../README.md) | [Previous: Issues and Improvements](./ERRORES_Y_MEJORAS.md)
 
-# Pruebas y mediciones: `qr-gemini-generator`
+# Tests and Measurements: `qr-gemini-generator`
 
-Registro de ejecucion de pruebas unitarias y mediciones verificadas en `qr-gemini-generator`.
+Unit test runs and recorded measurements for `qr-gemini-generator`.
 
-## 1. Ejecucion de pruebas unitarias
-- **Suite:** `tests/test_generate_qrs.py` (`4` pruebas unitarias con `unittest`).
-- **Comando:**
-  ```bash
-  python -m unittest discover -s tests -v
-  ```
+## 1. Test Command & Recorded Measurements
+- Suite: `tests/test_generate_qrs.py` (4 unit tests via `python -m unittest discover -s tests -v`).
+- Recorded run (10-12-2026): `Ran 4 tests in 0.086s - OK` (prior: `0.132s`).
+- Local generation run (10-12-2026): 2 generated files, 0 errors (`qrs/sitio_de_ejemplo.png` and `qrs/documentaci_n_de_ejemplo.png`).
 
-## 2. Mediciones registradas
-| Concepto / Corte | Valor registrado | Observacion |
-| :--- | :--- | :--- |
-| Suite de pruebas del repositorio | 4 pruebas unitarias (`tests/test_generate_qrs.py`) | Ejecutadas sin fallos (`OK`) mediante `python -m unittest discover -s tests -v` |
-| Ultima medicion de ejecucion local | `0.086s` (10-12-2026) | Verificado en prueba general (`Ran 4 tests in 0.086s - OK`; medicion previa: `0.132s`) |
-| Corrida de generacion local (`generate_qrs.py`) | 2 archivos generados / 0 errores (10-12-2026) | Genero `qrs/sitio_de_ejemplo.png` y `qrs/documentaci_n_de_ejemplo.png` sin incidencias |
-
-## 3. Criterios de verificacion
-- Todas las pruebas unitarias en `tests/test_generate_qrs.py` deben ejecutarse sin fallos (`OK`).
-- Las entradas con URLs invalidas o `links.json` mal formado deben manejarse de forma segura sin romper el flujo esperado.
-- Todo cambio o publicacion final de archivos generados pasa por validacion **HITL**.
+## 2. Verification Criteria
+- All 4 unit tests pass (`OK`), invalid inputs fail/skip safely, and final assets pass **HITL** review.
 
 ---
-[<- Volver a la portada](../README.md) | [Anterior: Errores y mejoras](./ERRORES_Y_MEJORAS.md)
+[<- Back to Home](../README.md) | [Previous: Issues and Improvements](./ERRORES_Y_MEJORAS.md)
