@@ -3,9 +3,9 @@
 Deterministic local QR code generator from entries configured in `links.json`, with safe input validation, stable filenames, and Human-in-the-Loop (**HITL**) oversight.
 
 ## Documentation (in order)
-1. [Explanatory Guide](./docs/GUIA_EXPLICATIVA.md)
-2. [Issues and Improvements](./docs/ERRORES_Y_MEJORAS.md)
-3. [Tests and Measurements](./docs/PRUEBAS_Y_MEDICIONES.md)
+1. [Explanatory Guide](./docs/EXPLANATORY_GUIDE.md)
+2. [Issues and Improvements](./docs/ERRORS_AND_IMPROVEMENTS.md)
+3. [Tests and Measurements](./docs/TESTS_AND_MEASUREMENTS.md)
 
 ## Requirements & Quick Start
 - Python 3.10+ and dependencies from `requirements.txt` (`pip install -r requirements.txt`).

@@ -1,4 +1,4 @@
-[<- Back to Home](../README.md) | [Next: Issues and Improvements ->](./ERRORES_Y_MEJORAS.md)
+[<- Back to Home](../README.md) | [Next: Issues and Improvements ->](./ERRORS_AND_IMPROVEMENTS.md)
 
 # Explanatory Guide: `qr-gemini-generator`
 
@@ -10,4 +10,4 @@ Practical guide to local QR code generation, input rules, and Human-in-the-Loop 
 3. Inspect generated PNG files and verify destinations under **HITL** before sharing.
 
 ---
-[<- Back to Home](../README.md) | [Next: Issues and Improvements ->](./ERRORES_Y_MEJORAS.md)
+[<- Back to Home](../README.md) | [Next: Issues and Improvements ->](./ERRORS_AND_IMPROVEMENTS.md)

@@ -1,4 +1,4 @@
-[<- Back to Home](../README.md) | [Previous: Explanatory Guide](./GUIA_EXPLICATIVA.md) | [Next: Tests and Measurements ->](./PRUEBAS_Y_MEDICIONES.md)
+[<- Back to Home](../README.md) | [Previous: Explanatory Guide](./EXPLANATORY_GUIDE.md) | [Next: Tests and Measurements ->](./TESTS_AND_MEASUREMENTS.md)
 
 # Issues and Improvements: `qr-gemini-generator`
 
@@ -16,4 +16,4 @@ Log of detected issues, fixes, and improvements in `qr-gemini-generator`.
 - Validate input data, inspect generated QR images, and verify target URLs under **HITL** before publishing.
 
 ---
-[<- Back to Home](../README.md) | [Previous: Explanatory Guide](./GUIA_EXPLICATIVA.md) | [Next: Tests and Measurements ->](./PRUEBAS_Y_MEDICIONES.md)
+[<- Back to Home](../README.md) | [Previous: Explanatory Guide](./EXPLANATORY_GUIDE.md) | [Next: Tests and Measurements ->](./TESTS_AND_MEASUREMENTS.md)
