@@ -1,30 +1,31 @@
-# qr-gemini-generator
+# qr-gemini-generator — Local Deterministic QR Generator
 
 [English](README.md) | **Español** | [中文](README.zh.md)
 
-Generador local determinista de códigos QR a partir de entradas configuradas en `links.json`, con validación segura de entradas, nombres de archivo estables y supervisión Humana en el Bucle (**HITL**).
+Local deterministic QR code generator with strict input validation, safe filename normalization, structured table vCard generation with a centered emblem under high error correction (**H**), and Human-in-the-Loop (**HITL**) verification.
 
-## Documentación (en orden)
-1. [Guía explicativa](./docs/EXPLANATORY_GUIDE.md)
-2. [Errores y mejoras](./docs/ERRORS_AND_IMPROVEMENTS.md)
-3. [Pruebas y mediciones](./docs/TESTS_AND_MEASUREMENTS.md)
+## Documentation Index
+1. [Explanatory Guide](./docs/EXPLANATORY_GUIDE.md)
+2. [Issues and Improvements](./docs/ERRORS_AND_IMPROVEMENTS.md)
+3. [Tests and Measurements](./docs/TESTS_AND_MEASUREMENTS.md)
 
-## Arquitectura y seguridad
-- [Arquitectura](ARCHITECTURE.md) — Validación de URLs, saneamiento de nombres y resolución SHA-256 independiente del orden.
-- [Política de seguridad](SECURITY.md) — Modelo de amenazas, controles defensivos y flujo HITL.
+## Architecture and Security
+- [Architecture](ARCHITECTURE.md) — Input validation, safe filenames, order-independent SHA-256 collision resolution, and vCard emblem rendering.
+- [Security](SECURITY.md) — Threat model, defensive controls, and HITL verification workflow.
 
-## Requisitos e inicio rápido
-- Python 3.10+ y dependencias de `requirements.txt` (`pip install -r requirements.txt`).
-- Ejecuta `python generate_qrs.py` y verifica con `python -m unittest discover -s tests -v`.
+## Requirements and Quick Start
+- Python 3.10+ and dependencies from `requirements.txt` (`pip install -r requirements.txt`).
+- Run `python generate_qrs.py` for `links.json` or `python generate_table_qrs.py` for five-field table records in `records.json`.
+- Run `python -m unittest discover -s tests -v` to execute the test suite.
 
-## Alcance y HITL
-- Conjunto oficial trilingüe: `README.md` (EN), `README.es.md` (ES) y `README.zh.md` (ZH).
-- Valida URLs HTTP(S), normaliza nombres seguros con respaldo y evita colisiones dependientes del orden en nombres duplicados.
-- Verifica siempre las URLs destino y los QR generados bajo **HITL** antes de publicar.
+## Scope and HITL
+- Trilingual documentation set: `README.md` (EN), `README.es.md` (ES), and `README.zh.md` (ZH).
+- Validates HTTP(S) URLs, sanitizes vCard fields, and generates centered emblems at `ERROR_CORRECT_H`.
+- Always verify generated QR PNGs and target destinations under **HITL** before distribution.
 
-## Autor y contacto
+## Author and Contact
 **Cris Díaz** (`@Cris-Diaz-EP`)
 
 - **Direct contact:** [azimut.protocol@proton.me](mailto:azimut.protocol@proton.me)
 
-Copyright (c) 2026 Cris Díaz. **Todos los derechos reservados.** Ver [LICENSE](LICENSE).
+Copyright (c) 2026 Cris Díaz. All rights reserved. See [LICENSE](LICENSE).
