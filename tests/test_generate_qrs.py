@@ -53,11 +53,11 @@ class GeneratorTests(unittest.TestCase):
                     {"name": "Bad port", "url": "https://example.com:99999/test"},
                 ],
             )
-            generated = {path.name for path in (Path(temp_dir) / "qrs").glob("*.png")}
+            generated = list((Path(temp_dir) / "qrs").glob("*.png"))
 
-        self.assertIn("Errors (2)", output)
+        self.assertIn("Errors (3)", output)
         self.assertIn("invalid or empty HTTP(S) URL", output)
-        self.assertEqual(generated, {"bad_port.png"})
+        self.assertEqual(generated, [])
 
     def test_non_dict_and_non_string_entries_are_reported(self):
         with tempfile.TemporaryDirectory() as temp_dir:

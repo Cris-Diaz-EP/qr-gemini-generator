@@ -50,7 +50,14 @@ def main() -> None:
         url = url.strip()
         try:
             parsed = urlparse(url)
-            valid_url = parsed.scheme in {"http", "https"} and bool(parsed.netloc)
+            port = parsed.port
+            valid_port = port is None or (1 <= port <= 65535)
+            valid_url = (
+                parsed.scheme in {"http", "https"}
+                and bool(parsed.netloc)
+                and bool(parsed.hostname)
+                and valid_port
+            )
         except ValueError:
             valid_url = False
         if not valid_url:
