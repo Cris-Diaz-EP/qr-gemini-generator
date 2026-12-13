@@ -1,6 +1,6 @@
 # qr-gemini-generator
 
-**English** | [Espanol](README.es.md) | [中文](README.zh.md)
+**English** | [Español](README.es.md) | [中文](README.zh.md)
 
 Deterministic local QR code generator from entries configured in `links.json`, with safe input validation, stable filenames, and Human-in-the-Loop (**HITL**) oversight.
 
@@ -24,7 +24,7 @@ Deterministic local QR code generator from entries configured in `links.json`, w
 
 ## Author and Contact
 **Cris Díaz** (`@Cris-Diaz-EP`)
-- GitHub: https://github.com/Cris-Diaz-EP
+
 - **Direct contact:** [azimut.protocol@proton.me](mailto:azimut.protocol@proton.me)
 
 Copyright (c) 2026 Cris Díaz. **All rights reserved.** See [LICENSE](LICENSE).
