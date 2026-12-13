@@ -17,7 +17,7 @@ Deterministic local QR code generator from entries configured in `links.json`, w
 
 ## Author and Contact
 **Cris Díaz** (`@Cris-Diaz-EP`)
-- GitHub: https://github.com/Cris-Diaz-EP
-- Email: azimut.protocol@proton.me
+
+- **Direct contact:** [azimut.protocol@proton.me](mailto:azimut.protocol@proton.me)
 
 Copyright (c) 2026 Cris Díaz. **All rights reserved.** See [LICENSE](LICENSE).
