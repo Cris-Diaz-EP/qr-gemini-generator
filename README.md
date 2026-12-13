@@ -16,9 +16,8 @@ Deterministic local QR code generator from entries configured in `links.json`, w
 - Always verify target URLs and generated QR assets under **HITL** before publishing.
 
 ## Author and Contact
-**Cristian Felipe González Díaz** (`@Cris-Diaz-EP`)
+**Cris Díaz** (`@Cris-Diaz-EP`)
 - GitHub: https://github.com/Cris-Diaz-EP
-- LinkedIn: https://www.linkedin.com/in/cristian-gonzalez-diaz-azimut/
 - Email: azimut.protocol@proton.me
 
-Copyright (c) 2026 Cristian Felipe González Díaz. **All rights reserved.** See [LICENSE](LICENSE).
+Copyright (c) 2026 Cris Díaz. **All rights reserved.** See [LICENSE](LICENSE).
